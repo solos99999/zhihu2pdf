@@ -1,31 +1,31 @@
-# æ ¸å¿ƒä¾èµ–
+# ºËÐÄÒÀÀµ
 playwright>=1.40.0
 beautifulsoup4>=4.12.0
 requests>=2.31.0
 lxml>=4.9.0
 
-# PDFç”Ÿæˆä¾èµ–
+# PDFÉú³ÉÒÀÀµ
 weasyprint>=60.0
 pdfkit>=1.0.0
 
-# å¼‚æ­¥æ”¯æŒ
+# Òì²½Ö§³Ö
 aiohttp>=3.8.0
 asyncio-throttle>=1.0.0
 
-# æ•°æ®å¤„ç†
+# Êý¾Ý´¦Àí
 pandas>=2.0.0
 numpy>=1.24.0
 
-# æ—¥å¿—å’Œé…ç½®
+# ÈÕÖ¾ºÍÅäÖÃ
 loguru>=0.7.0
 python-dotenv>=1.0.0
 
-# å¼€å‘å·¥å…·
+# ¿ª·¢¹¤¾ß
 pytest>=7.4.0
 pytest-asyncio>=0.21.0
 black>=23.0.0
 flake8>=6.0.0
 
-# å¯é€‰ä¾èµ–
+# ¿ÉÑ¡ÒÀÀµ
 selenium>=4.15.0
 webdriver-manager>=4.0.0 
