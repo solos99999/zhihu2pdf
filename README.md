@@ -305,7 +305,7 @@ python final_demo.py
 ### 开发环境设置
 ```bash
 # 克隆项目
-git clone <repository-url>
+git clone git@github.com:solos99999/zhihu2pdf.git
 cd zhihu2pdf
 
 # 创建虚拟环境
