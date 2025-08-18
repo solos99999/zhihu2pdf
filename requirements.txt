@@ -4,28 +4,5 @@ beautifulsoup4>=4.12.0
 requests>=2.31.0
 lxml>=4.9.0
 
-# PDF生成依赖
-weasyprint>=60.0
-pdfkit>=1.0.0
-
-# 异步支持
-aiohttp>=3.8.0
-asyncio-throttle>=1.0.0
-
-#数据处理
-pandas>=2.0.0
-numpy>=1.24.0
-
-# 日志和配置
-loguru>=0.7.0
-python-dotenv>=1.0.0
-
-# 开发工具
-pytest>=7.4.0
-pytest-asyncio>=0.21.0
-black>=23.0.0
-flake8>=6.0.0
-
-# 可选依赖
-selenium>=4.15.0
-webdriver-manager>=4.0.0 
+# PDF生成依赖（可选）
+weasyprint>=60.0 

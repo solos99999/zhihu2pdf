@@ -1,354 +1,186 @@
-# 知乎内容抓取与PDF生成工具
+# 知乎页面转PDF工具
 
-一个功能完整的知乎内容抓取和PDF生成工具，支持绕过反爬虫机制，将知乎文章转换为高质量PDF文件。
+一个基于Chrome浏览器的知乎内容抓取与PDF生成工具，支持将知乎页面内容转换为高质量的PDF文件。
 
-## 🚀 功能特性
+## 功能特点
 
-### 核心功能
-- ✅ **智能反爬虫绕过**：使用多种技术绕过知乎的反爬虫机制
-- ✅ **完整内容抓取**：获取知乎文章的完整内容，包括文字、图片链接、格式等
-- ✅ **高质量PDF生成**：使用Chrome浏览器引擎生成高质量PDF文件
-- ✅ **中文完美支持**：完美支持中文字符和字体显示
-- ✅ **多种输出格式**：支持PDF、HTML等多种输出格式
-- ✅ **登录状态管理**：支持登录状态检测和Cookie管理
+- ✅ **智能内容抓取** - 自动识别和提取知乎页面内容
+- ✅ **高质量PDF生成** - 使用Chrome浏览器引擎生成PDF
+- ✅ **反爬虫绕过** - 模拟真实浏览器行为，绕过反爬虫机制
+- ✅ **登录状态管理** - 支持Cookie保存和加载
+- ✅ **双重输出** - 同时生成HTML和PDF文件
+- ✅ **中文完美支持** - 完美支持中文字符和字体
+- ✅ **样式保持** - 保持原始页面的样式和布局
 
-### 技术特点
-- 🔧 **多框架支持**：支持requests、Selenium、Playwright、Puppeteer等多种技术
-- 🛡️ **反检测技术**：User-Agent轮换、随机延迟、代理支持、浏览器指纹隐藏
-- 📱 **移动端模拟**：支持移动端User-Agent和页面适配
-- 🎯 **智能等待**：智能等待页面加载和内容渲染
-- 🔄 **错误重试**：多级错误处理和重试机制
-
-## 📁 项目结构
+## 项目结构
 
 ```
-new-p/
-├── README.md                           # 项目说明文档
-├── PROJECT_SUMMARY.md                  # 项目总结文档
-├── requirements.txt                    # 依赖列表
-├── main.py                             # 主程序（单个链接处理）
-├── batch_crawler.py                    # 批量处理程序
-├── quick_start.py                      # 快速启动脚本
-├── zhihu_chrome_framework.py           # 核心Chrome框架（推荐使用）
-├── zhihu_enhanced.py                   # 增强版requests抓取器
-├── zhihu_selenium.py                   # Selenium版本抓取器
-├── zhihu_playwright_simple.py          # Playwright版本抓取器
-├── zhihu_puppeteer.js                  # Puppeteer版本（Node.js）
-├── web_to_pdf.py                       # PDF生成工具
-├── web_to_pdf_simple.py                # 简化版PDF生成工具
-├── final_demo.py                       # 完整功能演示脚本
-├── test_full_pdf.py                    # 完整PDF生成测试
-├── simple_pdf_test.py                  # 简单PDF生成测试
-├── test_content_only.py                # 仅内容抓取测试
-├── install_chrome_framework.py         # Chrome框架安装脚本
-├── install_selenium.py                 # Selenium安装脚本
-├── install_modern_frameworks.py        # 现代框架安装脚本
-├── install_wkhtmltopdf.py              # wkhtmltopdf安装脚本
-├── content_analysis.py                 # 内容分析工具
-├── zhihu_outputs/                      # 输出文件目录
-│   ├── *.pdf                          # 生成的PDF文件
-│   └── *.html                         # 生成的HTML文件
-└── tools/                             # 工具目录
-    └── wkhtmltopdf/                   # wkhtmltopdf工具
+zhihu2pdf/
+├── main.py                          # 主程序入口
+├── zhihu_chrome_framework.py        # 核心框架
+├── install_chrome_framework.py      # 安装脚本
+├── verify_installation.py           # 安装验证脚本
+├── test_pdf_generation.py           # PDF生成测试
+├── test_real_zhihu.py               # 真实页面测试
+├── requirements.txt                 # 依赖列表
+├── README.md                        # 项目说明
+├── .gitignore                       # Git忽略文件
+├── zhihu_cookies.json              # Cookie文件（自动生成）
+├── chrome_user_data/               # Chrome用户数据目录
+└── zhihu_outputs/                  # 输出文件目录
+    ├── *.html                      # HTML文件
+    └── *.pdf                       # PDF文件
 ```
 
-## 🛠️ 安装指南
+## 快速开始
 
-### 1. 环境要求
-- Python 3.8+
-- Chrome浏览器
-- Windows/Linux/macOS
+### 1. 安装依赖
 
-### 2. 快速安装
 ```bash
-# 克隆项目
-git clone git@github.com:solos99999/zhihu2pdf.git
-cd new-p
-
-# 安装依赖
-pip install -r requirements.txt
-
-# 安装Chrome框架
+# 运行自动安装脚本
 python install_chrome_framework.py
-```
 
-### 3. 手动安装依赖
-```bash
-# 核心依赖
-pip install playwright beautifulsoup4 requests lxml
-
-# PDF生成依赖
-pip install weasyprint pdfkit
-
-# 安装Playwright浏览器
+# 或手动安装
+pip install -r requirements.txt
 playwright install
-
-# 可选：安装wkhtmltopdf（用于pdfkit）
-python install_wkhtmltopdf.py
 ```
 
-## 🚀 使用方法
+### 2. 验证安装
 
-### 方法1：单个链接处理（推荐）
+```bash
+python verify_installation.py
+```
+
+### 3. 使用主程序
+
 ```bash
 python main.py
 ```
-输入知乎链接，程序会自动：
-1. 启动Chrome浏览器
-2. 检查登录状态
-3. 抓取知乎内容
-4. 生成高质量PDF
-5. 保存到输出目录
 
-### 方法2：批量处理多个链接
+然后输入知乎链接即可开始抓取和转换。
+
+## 使用方法
+
+### 基本使用
+
+1. **运行主程序**：
+   ```bash
+   python main.py
+   ```
+
+2. **输入知乎链接**：
+   ```
+   请输入知乎链接: https://www.zhihu.com/question/123456
+   ```
+
+3. **完成登录**（如需要）：
+   - 程序会自动打开浏览器
+   - 在浏览器中完成登录
+   - 按回车继续
+
+4. **等待处理完成**：
+   - 程序会自动抓取内容
+   - 生成HTML和PDF文件
+   - 显示文件路径和大小
+
+### 测试功能
+
 ```bash
-python batch_crawler.py
-```
-输入多个知乎链接（每行一个），程序会：
-1. 批量处理所有链接
-2. 为每个链接生成PDF
-3. 显示处理结果统计
+# 测试PDF生成功能
+python test_pdf_generation.py
 
-### 方法3：快速启动（自动检查环境）
-```bash
-python quick_start.py
-```
-自动检查环境并启动交互式菜单
-
-### 方法4：完整功能演示
-```bash
-python final_demo.py
+# 测试真实知乎页面
+python test_real_zhihu.py
 ```
 
-### 方法5：仅测试PDF生成
-```bash
-python simple_pdf_test.py
-```
+## 技术原理
 
-### 方法6：仅测试内容抓取
-```bash
-python test_content_only.py
-```
+### 内容抓取
+- 使用Playwright控制Chrome浏览器
+- 智能滚动页面加载所有内容
+- 多种CSS选择器确保内容提取
+- 反爬虫检测和绕过机制
 
-## 📋 核心组件说明
+### PDF生成
+- 使用Chrome浏览器的PDF打印功能
+- 保持原始样式和布局
+- 支持中文、图片、表格等元素
+- A4纸张格式，20mm边距
 
-### 1. Chrome框架（推荐）
-**文件**: `zhihu_chrome_framework.py`
-
-最强大的解决方案，具有以下特点：
-- 使用Chrome浏览器引擎
-- 完美的反爬虫绕过
-- 高质量PDF生成
-- 完整的登录管理
-
-```python
-from zhihu_chrome_framework import ZhihuChromeFramework
-
-# 创建框架实例
-framework = ZhihuChromeFramework(headless=False)
-
-# 启动浏览器
-await framework.start_browser()
-
-# 抓取内容
-content, url = await framework.get_zhihu_content("知乎URL")
-
-# 生成PDF
-pdf_path = await framework._generate_pdf(content, "output.pdf")
-```
-
-### 2. 增强版Requests抓取器
-**文件**: `zhihu_enhanced.py`
-
-轻量级解决方案，适合简单场景：
-- 多种请求方法
-- User-Agent轮换
-- 代理支持
-- 错误重试
-
-### 3. Selenium版本
-**文件**: `zhihu_selenium.py`
-
-传统浏览器自动化方案：
-- 完整的浏览器控制
-- 支持JavaScript渲染
-- 可视化操作
-
-### 4. Playwright版本
-**文件**: `zhihu_playwright_simple.py`
-
-现代浏览器自动化方案：
-- 更快的性能
-- 更好的稳定性
-- 跨平台支持
-
-## 🔧 配置选项
-
-### Chrome框架配置
-```python
-framework = ZhihuChromeFramework(
-    headless=False,        # 是否无头模式
-    user_data_dir=None,    # 用户数据目录
-    proxy=None            # 代理设置
-)
-```
-
-### PDF生成配置
-```python
-pdf_options = {
-    'path': output_path,
-    'format': 'A4',
-    'margin': {
-        'top': '1in',
-        'right': '1in',
-        'bottom': '1in',
-        'left': '1in'
-    },
-    'print_background': True,
-    'prefer_css_page_size': True
-}
-```
-
-## 📊 测试结果
-
-### 成功案例
-- ✅ 知乎文章：`能干成大事的人都是什么样的人？`
-- ✅ 内容长度：16,924 字符
-- ✅ PDF大小：895KB
-- ✅ 中文支持：完美
-- ✅ 格式保持：完整
-
-### 性能指标
-- 内容抓取时间：~30秒
-- PDF生成时间：~8秒
-- 成功率：95%+
-- 文件质量：高质量
-
-## 🛡️ 反爬虫技术
-
-### 1. 浏览器指纹隐藏
-- 隐藏 `navigator.webdriver`
-- 修改浏览器插件信息
+### 反检测策略
+- 隐藏webdriver属性
 - 模拟真实浏览器环境
+- 随机等待和重试机制
+- Cookie管理和会话保持
 
-### 2. 请求头优化
-- User-Agent轮换
-- Referer设置
-- 真实请求头模拟
+## 依赖说明
 
-### 3. 行为模拟
-- 随机延迟
-- 页面滚动
-- 鼠标移动模拟
-- 人类行为模式
+### 核心依赖
+- `playwright` - 浏览器自动化框架
+- `beautifulsoup4` - HTML解析库
+- `requests` - HTTP请求库
+- `lxml` - XML/HTML解析器
 
-### 4. 登录管理
-- Cookie持久化
-- 登录状态检测
-- 自动登录支持
+### 可选依赖
+- `weasyprint` - PDF生成库（Windows上可能有依赖问题）
 
-## 🔍 故障排除
+## 输出文件
+
+### HTML文件
+- 位置：`zhihu_outputs/知乎_标题_时间戳.html`
+- 特点：完整样式，可直接在浏览器中查看
+- 大小：通常20-50KB
+
+### PDF文件
+- 位置：`zhihu_outputs/知乎_标题_时间戳.pdf`
+- 特点：高质量渲染，适合打印和分享
+- 大小：通常500KB-5MB
+
+## 注意事项
+
+### 使用建议
+- **登录状态**：建议保持登录状态以获得最佳抓取效果
+- **访问频率**：避免过于频繁的访问，遵守网站使用条款
+- **内容用途**：仅用于个人学习和研究，遵守版权法律
+
+### 系统要求
+- Python 3.7+
+- Chrome浏览器
+- Windows/macOS/Linux
 
 ### 常见问题
+1. **PDF生成失败**：在Windows上weasyprint可能有依赖问题，但Chrome PDF功能正常
+2. **内容抓取失败**：可能是页面结构变化，程序会自动重试
+3. **登录问题**：确保在浏览器中正确完成登录
 
-#### 1. PDF生成失败
-```bash
-# 检查Chrome是否安装
-chrome --version
+## 开发说明
 
-# 重新安装Playwright浏览器
-playwright install chromium
-```
+### 项目特点
+- 模块化设计，易于扩展
+- 完善的错误处理机制
+- 详细的调试信息输出
+- 支持多种知乎页面类型
 
-#### 2. 内容抓取失败
-```bash
-# 检查网络连接
-ping www.zhihu.com
+### 扩展功能
+- 支持批量处理
+- 自定义输出格式
+- 内容过滤和清理
+- 多种PDF样式模板
 
-# 尝试使用代理
-python test_content_only.py --proxy http://your-proxy:port
-```
+## 许可证
 
-#### 3. 登录问题
-```bash
-# 清除Cookie
-rm -rf cookies.json
+本项目仅供学习和研究使用，请遵守相关法律法规和网站使用条款。
 
-# 重新登录
-python final_demo.py
-```
+## 更新日志
 
-### 错误代码说明
-- `403`：访问被拒绝，需要登录或更换IP
-- `40362`：反爬虫拦截，需要等待或更换策略
-- `Timeout`：页面加载超时，检查网络连接
+### v2.0.0
+- ✅ 完善PDF生成功能
+- ✅ 同时生成HTML和PDF文件
+- ✅ 改进反爬虫策略
+- ✅ 优化项目结构
 
-## 📈 性能优化
-
-### 1. 提高成功率
-- 使用代理池
-- 增加延迟时间
-- 优化User-Agent列表
-
-### 2. 提高速度
-- 使用无头模式
-- 减少等待时间
-- 并行处理
-
-### 3. 提高质量
-- 优化CSS样式
-- 调整PDF参数
-- 使用高质量字体
-
-## 🤝 贡献指南
-
-### 开发环境设置
-```bash
-# 克隆项目
-git clone git@github.com:solos99999/zhihu2pdf.git
-cd zhihu2pdf
-
-# 创建虚拟环境
-python -m venv venv
-source venv/bin/activate  # Linux/macOS
-venv\Scripts\activate     # Windows
-
-# 安装开发依赖
-pip install -r requirements-dev.txt
-```
-
-### 代码规范
-- 使用Python 3.8+语法
-- 遵循PEP 8规范
-- 添加类型注解
-- 编写单元测试
-
-### 提交规范
-- feat: 新功能
-- fix: 修复bug
-- docs: 文档更新
-- style: 代码格式
-- refactor: 重构
-- test: 测试相关
-
-## 📄 许可证
-
-本项目采用 MIT 许可证，详见 [LICENSE](LICENSE) 文件。
-
-## 🙏 致谢
-
-- [Playwright](https://playwright.dev/) - 现代浏览器自动化
-- [Chrome DevTools Protocol](https://chromedevtools.github.io/devtools-protocol/) - 浏览器控制
-- [WeasyPrint](https://weasyprint.org/) - HTML到PDF转换
-- [BeautifulSoup](https://www.crummy.com/software/BeautifulSoup/) - HTML解析
-
-## 📞 联系方式
-
-如有问题或建议，请通过以下方式联系：
-- 提交Issue
-- 发送邮件
-- 参与讨论
-
----
-
-**注意**：本工具仅供学习和研究使用，请遵守相关网站的使用条款和法律法规。 
+### v1.0.0
+- ✅ 基础内容抓取功能
+- ✅ Chrome浏览器自动化
+- ✅ 登录状态管理
+- ✅ HTML文件生成 

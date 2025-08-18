@@ -63,19 +63,41 @@ async def main():
             print("\n4. 生成PDF...")
             # 生成输出路径
             timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
-            output_path = f"zhihu_outputs/知乎_{title}_{timestamp}.pdf"
+            
+            # 清理标题中的特殊字符，限制长度
+            import re
+            safe_title = re.sub(r'[<>:"/\\|?*\n\r\t]', '_', title)
+            safe_title = safe_title[:50]  # 限制长度
+            safe_title = safe_title.strip('_')  # 移除首尾的下划线
+            
+            output_path = f"zhihu_outputs/知乎_{safe_title}_{timestamp}.pdf"
             
             # 确保输出目录存在
             os.makedirs(os.path.dirname(output_path), exist_ok=True)
             
-            pdf_path = await framework._generate_pdf(content, output_path)
+            # 生成PDF和HTML文件
+            result_path = await framework._generate_pdf(content, output_path)
             
-            if pdf_path and os.path.exists(pdf_path):
-                print("✅ PDF生成成功！")
-                print(f"📁 文件路径: {pdf_path}")
-                print(f"📏 文件大小: {os.path.getsize(pdf_path)} 字节")
+            if result_path and os.path.exists(result_path):
+                file_size = os.path.getsize(result_path)
+                file_type = "PDF" if result_path.endswith('.pdf') else "HTML"
+                print(f"✅ {file_type}文件生成成功！")
+                print(f"📁 文件路径: {result_path}")
+                print(f"📏 文件大小: {file_size / 1024:.2f} KB")
+                
+                # 如果生成了HTML文件，也尝试生成PDF
+                if result_path.endswith('.html'):
+                    print("🔄 尝试生成PDF文件...")
+                    pdf_path = await framework._generate_pdf_with_chrome(result_path, output_path)
+                    if pdf_path and os.path.exists(pdf_path):
+                        pdf_size = os.path.getsize(pdf_path)
+                        print(f"✅ PDF文件生成成功！")
+                        print(f"📁 PDF路径: {pdf_path}")
+                        print(f"📏 PDF大小: {pdf_size / 1024:.2f} KB")
+                    else:
+                        print("⚠️ PDF生成失败，但HTML文件可用")
             else:
-                print("❌ PDF生成失败")
+                print("❌ 文件生成失败")
         else:
             print("❌ 内容抓取失败")
             

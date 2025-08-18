@@ -15,8 +15,21 @@ def run_command(command, description):
     print(f"执行命令: {command}")
     
     try:
-        result = subprocess.run(command, shell=True, check=True, 
-                              capture_output=True, text=True, encoding='utf-8')
+        # 在Windows上使用不同的编码处理方式
+        if sys.platform.startswith('win'):
+            # Windows系统：使用系统默认编码，不指定encoding参数
+            # 如果command是字符串，需要处理路径中的空格
+            if isinstance(command, str):
+                result = subprocess.run(command, shell=True, check=True, 
+                                      capture_output=True, text=True)
+            else:
+                result = subprocess.run(command, shell=False, check=True, 
+                                      capture_output=True, text=True)
+        else:
+            # 非Windows系统：使用UTF-8编码
+            result = subprocess.run(command, shell=True, check=True, 
+                                  capture_output=True, text=True, encoding='utf-8')
+        
         print(f"✅ {description}成功")
         if result.stdout:
             print(f"输出: {result.stdout}")
@@ -50,8 +63,13 @@ def check_pip():
     """检查pip是否可用"""
     print("检查pip...")
     try:
-        result = subprocess.run([sys.executable, "-m", "pip", "--version"], 
-                              capture_output=True, text=True, check=True)
+        # 在Windows上使用不同的编码处理方式
+        if sys.platform.startswith('win'):
+            result = subprocess.run([sys.executable, "-m", "pip", "--version"], 
+                                  capture_output=True, text=True, check=True)
+        else:
+            result = subprocess.run([sys.executable, "-m", "pip", "--version"], 
+                                  capture_output=True, text=True, encoding='utf-8', check=True)
         print(f"✅ pip可用: {result.stdout.strip()}")
         return True
     except Exception as e:
@@ -70,14 +88,16 @@ def install_python_packages():
     
     print("\n安装Python包...")
     for package in packages:
-        if not run_command(f"{sys.executable} -m pip install {package}", f"安装{package}"):
+        # 使用列表形式传递命令，避免路径空格问题
+        command = [sys.executable, "-m", "pip", "install", package]
+        if not run_command(command, f"安装{package}"):
             return False
     
     return True
 
-def install_playwright_browsers():
-    """安装Playwright浏览器"""
-    return run_command("playwright install", "安装Playwright浏览器")
+#def install_playwright_browsers():
+#    """安装Playwright浏览器"""
+#    return run_command("playwright install", "安装Playwright浏览器")
 
 def check_chrome():
     """检查Chrome浏览器"""
@@ -123,6 +143,7 @@ def create_test_script():
 """
 
 import asyncio
+import sys
 from playwright.async_api import async_playwright
 
 async def test_playwright():
@@ -134,13 +155,18 @@ async def test_playwright():
             await page.goto("https://www.zhihu.com")
             title = await page.title()
             await browser.close()
-            print(f"✅ Playwright测试成功，页面标题: {title}")
+            print(f"[SUCCESS] Playwright测试成功，页面标题: {title}")
             return True
     except Exception as e:
-        print(f"❌ Playwright测试失败: {e}")
+        print(f"[ERROR] Playwright测试失败: {e}")
         return False
 
 if __name__ == "__main__":
+    # 设置控制台编码为UTF-8
+    if sys.platform.startswith('win'):
+        import os
+        os.environ['PYTHONIOENCODING'] = 'utf-8'
+    
     asyncio.run(test_playwright())
 '''
     
@@ -156,7 +182,9 @@ if __name__ == "__main__":
 def run_installation_test():
     """运行安装测试"""
     print("\n运行安装测试...")
-    return run_command(f"{sys.executable} test_playwright_install.py", "测试Playwright安装")
+    # 使用列表形式传递命令，避免路径空格问题
+    command = [sys.executable, "test_playwright_install.py"]
+    return run_command(command, "测试Playwright安装")
 
 def main():
     """主安装函数"""
@@ -177,8 +205,8 @@ def main():
         return False
     
     # 安装Playwright浏览器
-    if not install_playwright_browsers():
-        return False
+   # if not install_playwright_browsers():
+   #     return False
     
     # 检查Chrome浏览器
     if not check_chrome():

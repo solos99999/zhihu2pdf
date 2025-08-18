@@ -7,206 +7,168 @@
 import asyncio
 import os
 import sys
-from datetime import datetime
 
 async def test_pdf_generation():
     """测试PDF生成功能"""
+    
     print("=" * 60)
     print("PDF生成功能测试")
     print("=" * 60)
     
-    # 测试HTML内容
-    test_html = """
-    <!DOCTYPE html>
-    <html lang="zh-CN">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>PDF生成测试</title>
-        <style>
-            body { 
-                font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Helvetica Neue', Helvetica, Arial, sans-serif; 
-                line-height: 1.6; 
-                margin: 0; 
-                padding: 20px; 
-                background-color: #f5f5f5;
-            }
-            .content { 
-                max-width: 800px; 
-                margin: 0 auto; 
-                background-color: white;
-                padding: 40px;
-                border-radius: 8px;
-                box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            }
-            .title { 
-                font-size: 28px; 
-                font-weight: bold; 
-                margin-bottom: 30px; 
-                color: #121212; 
-                text-align: center;
-                border-bottom: 3px solid #007bff;
-                padding-bottom: 15px;
-            }
-            .body { 
-                font-size: 16px; 
-                color: #333; 
-            }
-            .highlight {
-                background-color: #fff3cd;
-                padding: 15px;
-                border-left: 4px solid #ffc107;
-                margin: 20px 0;
-            }
-            .success {
-                background-color: #d4edda;
-                padding: 15px;
-                border-left: 4px solid #28a745;
-                margin: 20px 0;
-            }
-            img { 
-                max-width: 100%; 
-                height: auto; 
-                border-radius: 4px;
-                margin: 10px 0;
-            }
-            pre { 
-                background-color: #f6f8fa; 
-                padding: 16px; 
-                border-radius: 6px; 
-                overflow-x: auto; 
-                border: 1px solid #e1e4e8;
-            }
-            code { 
-                background-color: #f6f8fa; 
-                padding: 2px 4px; 
-                border-radius: 3px; 
-                font-family: 'Courier New', monospace;
-            }
-            blockquote { 
-                border-left: 4px solid #007bff; 
-                margin: 20px 0; 
-                padding-left: 20px; 
-                color: #666; 
-                font-style: italic;
-            }
-            .footer {
-                margin-top: 40px;
-                padding-top: 20px;
-                border-top: 1px solid #eee;
-                text-align: center;
-                color: #666;
-                font-size: 14px;
-            }
-        </style>
-    </head>
-    <body>
-        <div class="content">
-            <h1 class="title">PDF生成功能测试</h1>
-            <div class="body">
-                <p>这是一个测试页面，用于验证Chrome浏览器的PDF生成功能是否正常工作。</p>
-                
-                <div class="highlight">
-                    <strong>测试内容：</strong>
-                    <ul>
-                        <li>中文字符显示</li>
-                        <li>CSS样式渲染</li>
-                        <li>页面布局</li>
-                        <li>字体和颜色</li>
-                    </ul>
-                </div>
-                
-                <h2>功能特性</h2>
-                <p>这个PDF生成器具有以下特性：</p>
-                <ol>
-                    <li><strong>高质量渲染</strong>：使用Chrome浏览器引擎，确保最佳的渲染效果</li>
-                    <li><strong>中文支持</strong>：完美支持中文字符和字体</li>
-                    <li><strong>样式保持</strong>：保持原始HTML的样式和布局</li>
-                    <li><strong>多格式支持</strong>：支持A4、Letter等多种纸张格式</li>
-                </ol>
-                
-                <blockquote>
-                    "如果能看到这个PDF文件，说明Chrome PDF生成功能工作正常！"
-                </blockquote>
-                
-                <div class="success">
-                    <strong>✅ 测试成功！</strong><br>
-                    这个页面已经成功转换为PDF格式，证明PDF生成功能正常工作。
-                </div>
-                
-                <h3>技术细节</h3>
-                <p>PDF生成使用了以下技术：</p>
-                <pre><code>await page.pdf({
-    path: output_path,
-    format: 'A4',
-    margin: { top: '1in', right: '1in', bottom: '1in', left: '1in' },
-    printBackground: true,
-    preferCSSPageSize: true
-});</code></pre>
-                
-                <p>生成时间：<strong>{0}</strong></p>
-            </div>
-            
-            <div class="footer">
-                <p>由知乎Chrome爬虫框架生成 | 测试时间：{0}</p>
-            </div>
-        </div>
-    </body>
-    </html>
-    """.format(datetime.now().strftime('%Y-%m-%d %H:%M:%S'))
-    
     try:
-        # 导入Chrome框架
         from zhihu_chrome_framework import ZhihuChromeFramework
         
         # 创建框架实例
-        framework = ZhihuChromeFramework(headless=True)  # 无头模式
-        
-        print("1. 启动Chrome浏览器...")
-        await framework.start_browser()
-        print("✅ 浏览器启动成功")
-        
-        print("\n2. 测试PDF生成...")
-        output_path = f"test_pdf_output_{datetime.now().strftime('%Y%m%d_%H%M%S')}.pdf"
-        
-        # 生成PDF
-        pdf_path = await framework._generate_pdf_with_chrome(test_html, output_path)
-        
-        if pdf_path and os.path.exists(pdf_path):
-            print("✅ PDF生成成功！")
-            print(f"文件路径: {pdf_path}")
-            print(f"文件大小: {os.path.getsize(pdf_path)} 字节")
+        async with ZhihuChromeFramework(headless=False) as framework:
+            print("✅ 浏览器启动成功")
             
-            # 检查文件是否可读
-            try:
-                with open(pdf_path, 'rb') as f:
-                    header = f.read(4)
-                    if header == b'%PDF':
-                        print("✅ PDF文件格式正确")
-                    else:
-                        print("⚠️ 文件可能不是有效的PDF格式")
-            except Exception as e:
-                print(f"⚠️ 无法读取PDF文件: {e}")
-        else:
-            print("❌ PDF生成失败")
+            # 加载Cookie
+            await framework.load_cookies()
             
+            # 检查登录状态
+            is_logged_in = await framework.check_login_status()
+            if not is_logged_in:
+                print("❌ 需要登录才能访问此页面")
+                return
+            
+            # 测试URL
+            test_url = "https://www.zhihu.com/question/19550256"
+            print(f"测试URL: {test_url}")
+            
+            # 获取内容
+            print("\n1. 获取知乎内容...")
+            content, final_url = await framework.get_zhihu_content(test_url)
+            
+            if content and "知乎内容获取失败" not in content:
+                print("✅ 内容获取成功")
+                print(f"内容长度: {len(content)} 字符")
+                
+                # 提取标题
+                title = await framework._extract_title()
+                print(f"标题: {title}")
+                
+                # 生成文件
+                print("\n2. 生成文件...")
+                from datetime import datetime
+                import re
+                
+                timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
+                safe_title = re.sub(r'[<>:"/\\|?*\n\r\t]', '_', title)[:50]
+                safe_title = safe_title.strip('_')
+                
+                output_path = f"zhihu_outputs/test_pdf_{safe_title}_{timestamp}.pdf"
+                
+                # 生成PDF和HTML
+                result_path = await framework._generate_pdf(content, output_path)
+                
+                if result_path and os.path.exists(result_path):
+                    file_size = os.path.getsize(result_path)
+                    file_type = "PDF" if result_path.endswith('.pdf') else "HTML"
+                    print(f"✅ {file_type}文件生成成功！")
+                    print(f"📁 文件路径: {result_path}")
+                    print(f"📏 文件大小: {file_size / 1024:.2f} KB")
+                    
+                    # 如果生成了HTML文件，尝试生成PDF
+                    if result_path.endswith('.html'):
+                        print("\n3. 尝试生成PDF...")
+                        pdf_path = await framework._generate_pdf_with_chrome(result_path, output_path)
+                        if pdf_path and os.path.exists(pdf_path):
+                            pdf_size = os.path.getsize(pdf_path)
+                            print(f"✅ PDF文件生成成功！")
+                            print(f"📁 PDF路径: {pdf_path}")
+                            print(f"📏 PDF大小: {pdf_size / 1024:.2f} KB")
+                        else:
+                            print("⚠️ PDF生成失败，但HTML文件可用")
+                else:
+                    print("❌ 文件生成失败")
+            else:
+                print("❌ 内容获取失败")
+    
     except Exception as e:
-        print(f"❌ 测试过程中发生错误: {e}")
+        print(f"❌ 测试失败: {e}")
         import traceback
         traceback.print_exc()
+
+async def test_html_to_pdf():
+    """测试HTML转PDF功能"""
     
-    finally:
-        print("\n3. 关闭浏览器...")
-        try:
-            await framework.close_browser()
-            print("✅ 浏览器已关闭")
-        except:
-            pass
+    print("=" * 60)
+    print("HTML转PDF功能测试")
+    print("=" * 60)
+    
+    try:
+        from zhihu_chrome_framework import ZhihuChromeFramework
+        
+        async with ZhihuChromeFramework(headless=False) as framework:
+            print("✅ 浏览器启动成功")
+            
+            # 创建一个简单的HTML文件
+            test_html = """
+            <!DOCTYPE html>
+            <html>
+            <head>
+                <meta charset="utf-8">
+                <title>测试页面</title>
+                <style>
+                    body { font-family: 'Microsoft YaHei', Arial, sans-serif; margin: 20px; }
+                    h1 { color: #2c3e50; }
+                    p { line-height: 1.6; }
+                </style>
+            </head>
+            <body>
+                <h1>知乎内容测试</h1>
+                <p>这是一个测试页面，用于验证PDF生成功能。</p>
+                <p>如果这个页面能够成功转换为PDF，说明PDF生成功能正常工作。</p>
+                <h2>功能特点：</h2>
+                <ul>
+                    <li>支持中文显示</li>
+                    <li>支持样式渲染</li>
+                    <li>支持图片显示</li>
+                    <li>支持表格显示</li>
+                </ul>
+            </body>
+            </html>
+            """
+            
+            # 保存测试HTML文件
+            test_html_path = "zhihu_outputs/test_page.html"
+            os.makedirs(os.path.dirname(test_html_path), exist_ok=True)
+            with open(test_html_path, 'w', encoding='utf-8') as f:
+                f.write(test_html)
+            
+            print(f"✅ 测试HTML文件已创建: {test_html_path}")
+            
+            # 转换为PDF
+            pdf_path = "zhihu_outputs/test_page.pdf"
+            result = await framework._generate_pdf_with_chrome(test_html_path, pdf_path)
+            
+            if result and os.path.exists(result):
+                file_size = os.path.getsize(result)
+                print(f"✅ PDF生成成功！")
+                print(f"📁 PDF路径: {result}")
+                print(f"📏 PDF大小: {file_size / 1024:.2f} KB")
+            else:
+                print("❌ PDF生成失败")
+    
+    except Exception as e:
+        print(f"❌ 测试失败: {e}")
+        import traceback
+        traceback.print_exc()
+
+def main():
+    """主函数"""
+    print("请选择测试模式:")
+    print("1. 测试完整PDF生成流程")
+    print("2. 测试HTML转PDF功能")
+    
+    choice = input("请输入选择 (1-2): ").strip()
+    
+    if choice == "1":
+        asyncio.run(test_pdf_generation())
+    elif choice == "2":
+        asyncio.run(test_html_to_pdf())
+    else:
+        print("❌ 无效选择")
 
 if __name__ == "__main__":
-    # 设置编码
-    if sys.platform.startswith('win'):
-        sys.stdout.reconfigure(encoding='utf-8')
-    
-    # 运行测试
-    asyncio.run(test_pdf_generation()) 
+    main() 

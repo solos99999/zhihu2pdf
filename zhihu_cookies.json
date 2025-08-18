@@ -1,0 +1,232 @@
+[
+  {
+    "name": "_zap",
+    "value": "c96dd725-bec3-4cb6-90a5-b024c3d01243",
+    "domain": ".zhihu.com",
+    "path": "/",
+    "expires": 1790049366.123986,
+    "httpOnly": false,
+    "secure": false,
+    "sameSite": "Lax"
+  },
+  {
+    "name": "_xsrf",
+    "value": "a9f73c4a-1b4a-4bfe-bda6-7537c3489112",
+    "domain": ".zhihu.com",
+    "path": "/",
+    "expires": -1,
+    "httpOnly": false,
+    "secure": false,
+    "sameSite": "Lax"
+  },
+  {
+    "name": "d_c0",
+    "value": "d_bTCB_o7hqPTnEod8hbSH_YA0o5p0RPwf4=|1755489357",
+    "domain": ".zhihu.com",
+    "path": "/",
+    "expires": 1790049367.423481,
+    "httpOnly": false,
+    "secure": false,
+    "sameSite": "Lax"
+  },
+  {
+    "name": "DATE",
+    "value": "1755489367994",
+    "domain": "www.zhihu.com",
+    "path": "/",
+    "expires": -1,
+    "httpOnly": false,
+    "secure": false,
+    "sameSite": "Lax"
+  },
+  {
+    "name": "assva6",
+    "value": "U2FsdGVkX1+30XUI0YsMCVJCVANVsEkyyftKU3T106o=",
+    "domain": "www.zhihu.com",
+    "path": "/",
+    "expires": -1,
+    "httpOnly": false,
+    "secure": false,
+    "sameSite": "Lax"
+  },
+  {
+    "name": "assva5",
+    "value": "U2FsdGVkX1/GhTUcWRBDY6uIYTl2dgsRqe0iJy6IaRGYszEQylchmwFNRu6rCi2cpHrEIfnMCN4J1xq8BW75EA==",
+    "domain": "www.zhihu.com",
+    "path": "/",
+    "expires": -1,
+    "httpOnly": false,
+    "secure": false,
+    "sameSite": "Lax"
+  },
+  {
+    "name": "crystal",
+    "value": "U2FsdGVkX1/D/Mt6aCxRCVEoldLz7WJCeG0WFKE+rnGdIpclVcOCUB/oONkfnFghVgLHpPAzB8EAfv5z2DQgynHuxU6PUPOjCDNV+J56IOVQOIB7Kl/aBh7hBonyrEtTVszph50H9npcRwkNvMwV0fetfqBqY2UA0zdiOwxkJCn6BkpNaSytHrXfSx9RdkcpY3DWNCCxqEW69syAk4msNL66MHUR448FA0nO9tj5KjTFlrLJtO9HwABaFc3QiEPx",
+    "domain": "www.zhihu.com",
+    "path": "/",
+    "expires": -1,
+    "httpOnly": false,
+    "secure": false,
+    "sameSite": "Lax"
+  },
+  {
+    "name": "SESSIONID",
+    "value": "dhKwrtknQYVeNdgzHyj4i2kDbFeAXNSuefIWR0F4miq",
+    "domain": "www.zhihu.com",
+    "path": "/",
+    "expires": -1,
+    "httpOnly": false,
+    "secure": false,
+    "sameSite": "Lax"
+  },
+  {
+    "name": "JOID",
+    "value": "UVEXAEiqWspvUEVWEUrgGLRxrbIKxDmAGCI7Nn77CZcLHiE7YOT0aQdaRFwQ39Rc3Hyvt2XB3l0o8KN_B7aHcmc=",
+    "domain": "www.zhihu.com",
+    "path": "/",
+    "expires": -1,
+    "httpOnly": false,
+    "secure": false,
+    "sameSite": "Lax"
+  },
+  {
+    "name": "osd",
+    "value": "UV0XCkqqVsplUkVaEUDiGLhxp7AKyDmKGiI3NnT5CZsLFCM7bOT-awdWRFYS39hc1n6vu2XL3F0k8Kl9B7qHeGU=",
+    "domain": "www.zhihu.com",
+    "path": "/",
+    "expires": -1,
+    "httpOnly": false,
+    "secure": false,
+    "sameSite": "Lax"
+  },
+  {
+    "name": "__snaker__id",
+    "value": "hkQGm0RQ8VY6AGuW",
+    "domain": "www.zhihu.com",
+    "path": "/",
+    "expires": 1787025369,
+    "httpOnly": false,
+    "secure": false,
+    "sameSite": "Lax"
+  },
+  {
+    "name": "cmci9xde",
+    "value": "U2FsdGVkX1/A/H+XsaFW/3EXsTl0OV5mpzle0h7SaF/xYcMmV8csn/2/4J62+L+/EIWeQQ4YvXUKmZd1lKmgHA==",
+    "domain": "www.zhihu.com",
+    "path": "/",
+    "expires": -1,
+    "httpOnly": false,
+    "secure": false,
+    "sameSite": "Lax"
+  },
+  {
+    "name": "pmck9xge",
+    "value": "U2FsdGVkX1+30699sALQImS8yFPEqRNB2jiT1h2pd7s=",
+    "domain": "www.zhihu.com",
+    "path": "/",
+    "expires": -1,
+    "httpOnly": false,
+    "secure": false,
+    "sameSite": "Lax"
+  },
+  {
+    "name": "vmce9xdq",
+    "value": "U2FsdGVkX18rbuKl0ze3cshyUshpxgaoASk64MntKFZYg90us+eQuaMWCnT7B7UYH2KGYaRE+VUEgJVj2ufXOX45ReDCeAX7fnnQ0c9mH18uNAuDXWGs2nTlYLu9YpS91rNJaodYFwCSuN4p+7MnKg==",
+    "domain": "www.zhihu.com",
+    "path": "/",
+    "expires": -1,
+    "httpOnly": false,
+    "secure": false,
+    "sameSite": "Lax"
+  },
+  {
+    "name": "gdxidpyhxdE",
+    "value": "c47BKwBd1sxISd%2FEjtuIoau6w%2F%2FkvN%2BJP%5CuIGHCBs3Pc9Mm6amjkmwxy5%5CGjPmTjx6aPPe7I5s5B1r1kdhA4EZJPmO69c1IQmdp%5CDiaXIx2UbX%5Cz5la7ggOEqTk9%2BYD3NslqpAPj84BpeuARGJ88N3ZQZbirbz%2F%2BVfhXyfviXsbUctTQ%3A1755490272668",
+    "domain": "www.zhihu.com",
+    "path": "/",
+    "expires": 1758082272,
+    "httpOnly": false,
+    "secure": false,
+    "sameSite": "Lax"
+  },
+  {
+    "name": "captcha_session_v2",
+    "value": "2|1:0|10:1755489381|18:captcha_session_v2|88:SnJreFNVYmNTdHRGSmNLTWhIdTVBdUF2L2pTSjBNanl4N2t5Uzc1ODM2THhUU1BudnZYbVNJK2QvaGFQdGZmaw==|bec5967b29d7f5d49d476e10699d32b2e93cb41ab8912fe46be7f8ab78016a9b",
+    "domain": ".zhihu.com",
+    "path": "/",
+    "expires": 1758081391.158047,
+    "httpOnly": true,
+    "secure": false,
+    "sameSite": "Lax"
+  },
+  {
+    "name": "z_c0",
+    "value": "2|1:0|10:1755489383|4:z_c0|92:Mi4xRzdyeEN3QUFBQUIzOXRNSUgtanVHaVlBQUFCZ0FsVk5aX0tQYVFDOThYODl1LXZac09NUnl2Ny11aE5QVmMydVpR|8eba8d4151aa34cef6422338f4f1bf9c7b42f7e422c2dd76f0fa98e8f9a96dab",
+    "domain": ".zhihu.com",
+    "path": "/",
+    "expires": 1771041393.505917,
+    "httpOnly": true,
+    "secure": true,
+    "sameSite": "Lax"
+  },
+  {
+    "name": "q_c1",
+    "value": "79d4cc4ba8c949e5ba392ac05ed8605e|1755489383000|1755489383000",
+    "domain": "www.zhihu.com",
+    "path": "/",
+    "expires": 1790049394.790802,
+    "httpOnly": false,
+    "secure": false,
+    "sameSite": "Lax"
+  },
+  {
+    "name": "BEC",
+    "value": "e9bdbc10d489caddf435785a710b7029",
+    "domain": "www.zhihu.com",
+    "path": "/",
+    "expires": 1755492995.52605,
+    "httpOnly": false,
+    "secure": false,
+    "sameSite": "Lax"
+  },
+  {
+    "name": "tst",
+    "value": "r",
+    "domain": ".zhihu.com",
+    "path": "/",
+    "expires": 1758081395,
+    "httpOnly": false,
+    "secure": false,
+    "sameSite": "Lax"
+  },
+  {
+    "name": "BEC",
+    "value": "6bca8f185b99e85d761c7a0d8d692864",
+    "domain": "sugar.zhihu.com",
+    "path": "/",
+    "expires": 1755492996.240421,
+    "httpOnly": false,
+    "secure": false,
+    "sameSite": "Lax"
+  },
+  {
+    "name": "BEC",
+    "value": "139cd71c6724670125463f8e0b81f3ab",
+    "domain": "mqtt-web.zhihu.com",
+    "path": "/",
+    "expires": 1755492996.898813,
+    "httpOnly": false,
+    "secure": false,
+    "sameSite": "Lax"
+  },
+  {
+    "name": "BEC",
+    "value": "684e706569bf16169217bb2a788786f3",
+    "domain": "api.zhihu.com",
+    "path": "/",
+    "expires": 1755492997.173997,
+    "httpOnly": false,
+    "secure": false,
+    "sameSite": "Lax"
+  }
+]
