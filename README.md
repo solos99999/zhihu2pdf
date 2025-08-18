@@ -62,7 +62,7 @@ new-p/
 ### 2. 快速安装
 ```bash
 # 克隆项目
-git clone <repository-url>
+git clone git@github.com:solos99999/zhihu2pdf.git
 cd new-p
 
 # 安装依赖
