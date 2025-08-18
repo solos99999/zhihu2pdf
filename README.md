@@ -306,7 +306,7 @@ python final_demo.py
 ```bash
 # 克隆项目
 git clone <repository-url>
-cd new-p
+cd zhihu2pdf
 
 # 创建虚拟环境
 python -m venv venv
